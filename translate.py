@@ -8,6 +8,7 @@ deepl_check = os.getenv("deepl_check")
 openai_check = os.getenv("openai_check")
 bing_check = os.getenv("bing_check")
 google_check = os.getenv("google_check")
+gemini_check = os.getenv("gemini_check")
 baidu_check = os.getenv("baidu_check")
 youdao_check = os.getenv("youdao_check")
 translators_language = os.getenv("target_language")
@@ -57,6 +58,31 @@ if openai_check == '1' and (sys.argv[1] == 'openai' or sys.argv[1] == 'openai_ba
         }
     }
     json_output["items"].append(openai_output)
+
+# Gemini Translation
+if gemini_check == '1' and (sys.argv[1] == 'gemini' or sys.argv[1] == 'gemini_base'):
+    import openai
+    openai.api_key = os.getenv("GEMINI_API_KEY")
+    openai.api_base = "https://generativelanguage.googleapis.com/v1beta"
+    target_language = os.getenv("target_language") if sys.argv[1] == 'gemini' else os.getenv("base_language")
+    response = openai.ChatCompletion.create(
+        model="models/gemini-2.5-flash-lite-preview-06-17",
+        messages = [
+            {"role": "system", "content" : f"You are a translation expert proficient in various languages that can only translate text into {target_language}. Translate any thing I say from now on, do not engage a conversion with me, you can only return the translated text. If the target language is the same as the source language, return an alternative way to say the same thing in the same language."},
+            {"role": "user", "content" : f"{input_text}"}
+        ])
+    gemini_text = response.choices[0].message.content
+
+    gemini_output = {
+        "type": "default",
+        "subtitle": "Gemini",
+        "title": gemini_text,
+        "arg": gemini_text,
+        'icon': {
+            'path': "./assets/gemini.png"
+        }
+    }
+    json_output["items"].append(gemini_output)
 
 # DeepL Translation
 if deepl_check == '1' and (sys.argv[1] == 'deepl' or sys.argv[1] == 'deepl_base'):
@@ -123,7 +149,7 @@ if sys.argv[1] == 'baidu_base':
 if sys.argv[1] == 'youdao_base':
     json_output = translation_output(youdao_check, 'youdao', "./assets/youdao.png", input_text, base_language, json_output)
 # Check if no translation method selected
-if deepl_check == '0' and openai_check == '0' and bing_check == '0' and google_check == '0' and baidu_check == '0' and youdao_check == '0':
+if deepl_check == '0' and openai_check == '0' and bing_check == '0' and google_check == '0' and baidu_check == '0' and youdao_check == '0' and gemini_check == '0':
     no_selection_output = {
         "type": "default",
         "title": "Please select at least one translation method",
