@@ -1,3 +1,5 @@
+
+
 # Alfred Translate-It 
 
 An Alfred 5 workflow to translate text using OpenAI, DeepL, Google, Bing, Baidu and Youdao. This workflow also supports [Universal Actions](https://www.alfredapp.com/universal-actions/).
@@ -31,7 +33,7 @@ python setup.py install
 - Type anything after keyword `trans` to translate, it will auto-detect the source language.
 - Then select any result and `⏎` to copy text to your clipboard
 - `⌘ + ⏎` to view large text (useful if results are long)
-- For universal control, simply select any text and search for `translate`.
+- For universal actions, simply select any text and search for `translate`.
 - Set up basic language configs (base target and keyword) in case you want to add a second translation target, which might be beneficial for bidirectional translation or multilingual support.
 
 ![](https://i.imgur.com/ANXHurD.png)
